@@ -1,0 +1,1635 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "FitConnect API",
+    "description": "API REST completa para a plataforma de fitness FitConnect - Gestão de utilizadores, treinos, exercícios e logs",
+    "contact": {
+      "name": "FitConnect Support"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api",
+      "description": "Servidor de desenvolvimento"
+    },
+    {
+      "url": "https://api.fitconnect.com/api",
+      "description": "Servidor de produção"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "responses": {
+          "200": {
+            "description": "Servidor funcionando"
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/register/client": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Registar cliente",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/register_client_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Cliente registado"
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/register/trainer": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Registar trainer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/register_trainer_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Trainer registado"
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/register/admin": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Registar admin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/register_admin_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Admin criado"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/auth_login_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login bem-sucedido"
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/login/qr": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Login com QR Code",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/login_qr_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login bem-sucedido"
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Logout",
+        "responses": {
+          "200": {
+            "description": "Logout bem-sucedido"
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Refrescar token",
+        "responses": {
+          "200": {
+            "description": "Token renovado"
+          }
+        }
+      }
+    },
+    "/auth/change-password": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Alterar senha",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/auth_changepassword_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Senha alterada"
+          }
+        }
+      }
+    },
+    "/auth/forgot-password": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Solicitar reset de senha",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/auth_forgotpassword_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email enviado"
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/reset-password": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Reset de senha",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/auth_resetpassword_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Senha resetada"
+          }
+        },
+        "security": []
+      }
+    },
+    "/users/profile": {
+      "get": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Obter perfil",
+        "responses": {
+          "200": {
+            "description": "Dados do perfil"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Atualizar perfil",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/users_profile_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Perfil atualizado"
+          }
+        }
+      }
+    },
+    "/users/profile/trainer": {
+      "put": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Atualizar perfil de trainer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/profile_trainer_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Perfil atualizado"
+          }
+        }
+      }
+    },
+    "/users/reset-password": {
+      "post": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Reset de senha (rota alternativa)",
+        "responses": {
+          "200": {
+            "description": "Processado"
+          }
+        },
+        "security": []
+      }
+    },
+    "/users": {
+      "get": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Listar utilizadores",
+        "responses": {
+          "200": {
+            "description": "Lista de utilizadores"
+          }
+        }
+      }
+    },
+    "/users/trainers": {
+      "get": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Listar trainers",
+        "responses": {
+          "200": {
+            "description": "Lista de trainers"
+          }
+        },
+        "security": []
+      }
+    },
+    "/users/trainer/clients": {
+      "get": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Clientes do trainer",
+        "responses": {
+          "200": {
+            "description": "Lista de clientes"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Registar cliente (Trainer)",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/trainer_clients_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Cliente registado"
+          }
+        }
+      }
+    },
+    "/users/trainer/assign-client": {
+      "post": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Atribuir cliente",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/trainer_assignclient_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cliente atribuído"
+          }
+        }
+      }
+    },
+    "/users/client/request-trainer-change": {
+      "post": {
+        "tags": [
+          "Utilizadores"
+        ],
+        "summary": "Solicitar mudança de trainer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/client_requesttrainerchange_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Pedido criado"
+          }
+        }
+      }
+    },
+    "/users/trainer/{id}/approve": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Aprovar trainer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trainer aprovado"
+          }
+        }
+      }
+    },
+    "/users/admin/trainer-change-requests": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Pedidos de mudança",
+        "responses": {
+          "200": {
+            "description": "Lista de pedidos"
+          }
+        }
+      }
+    },
+    "/users/admin/trainer-change/{clientId}": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Obter pedido",
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalhes"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Processar mudança",
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/trainerchange_clientId_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processado"
+          }
+        }
+      }
+    },
+    "/users/admin/trainers": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Criar trainer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/admin_trainers_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Trainer criado"
+          }
+        }
+      }
+    },
+    "/users/admin/trainers/{id}": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Atualizar trainer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Atualizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Eliminar trainer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        }
+      }
+    },
+    "/users/admin/user/{id}/toggle-status": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Ativar/Desativar utilizador",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status alterado"
+          }
+        }
+      }
+    },
+    "/users/admin/user/{id}": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Obter utilizador",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalhes"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Eliminar utilizador",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        }
+      }
+    },
+    "/messages": {
+      "post": {
+        "tags": [
+          "Mensagens"
+        ],
+        "summary": "Enviar mensagem",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/messages_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Enviada"
+          }
+        }
+      }
+    },
+    "/messages/alert/workout-missed": {
+      "post": {
+        "tags": [
+          "Mensagens"
+        ],
+        "summary": "Alerta de treino perdido",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/alert_workoutmissed_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Alerta enviado"
+          }
+        }
+      }
+    },
+    "/messages/conversation/{otherUserId}": {
+      "get": {
+        "tags": [
+          "Mensagens"
+        ],
+        "summary": "Conversa com utilizador",
+        "parameters": [
+          {
+            "name": "otherUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mensagens"
+          }
+        }
+      }
+    },
+    "/messages/conversations": {
+      "get": {
+        "tags": [
+          "Mensagens"
+        ],
+        "summary": "Listar conversas",
+        "responses": {
+          "200": {
+            "description": "Conversas"
+          }
+        }
+      }
+    },
+    "/messages/unread-count": {
+      "get": {
+        "tags": [
+          "Mensagens"
+        ],
+        "summary": "Contar não lidas",
+        "responses": {
+          "200": {
+            "description": "Contagem"
+          }
+        }
+      }
+    },
+    "/messages/contact": {
+      "get": {
+        "tags": [
+          "Mensagens"
+        ],
+        "summary": "Contacto atual",
+        "responses": {
+          "200": {
+            "description": "Dados"
+          }
+        }
+      }
+    },
+    "/messages/{id}/read": {
+      "put": {
+        "tags": [
+          "Mensagens"
+        ],
+        "summary": "Marcar como lida",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Marcada"
+          }
+        }
+      }
+    },
+    "/notifications": {
+      "get": {
+        "tags": [
+          "Notificações"
+        ],
+        "summary": "Listar notificações",
+        "responses": {
+          "200": {
+            "description": "Notificações"
+          }
+        }
+      }
+    },
+    "/notifications/unread-count": {
+      "get": {
+        "tags": [
+          "Notificações"
+        ],
+        "summary": "Contar não lidas",
+        "responses": {
+          "200": {
+            "description": "Contagem"
+          }
+        }
+      }
+    },
+    "/notifications/{id}": {
+      "get": {
+        "tags": [
+          "Notificações"
+        ],
+        "summary": "Obter notificação",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalhes"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Notificações"
+        ],
+        "summary": "Eliminar notificação",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eliminada"
+          }
+        }
+      }
+    },
+    "/notifications/{id}/read": {
+      "put": {
+        "tags": [
+          "Notificações"
+        ],
+        "summary": "Marcar como lida",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Marcada"
+          }
+        }
+      }
+    },
+    "/notifications/read-all": {
+      "put": {
+        "tags": [
+          "Notificações"
+        ],
+        "summary": "Marcar todas como lidas",
+        "responses": {
+          "200": {
+            "description": "Marcadas"
+          }
+        }
+      }
+    },
+    "/trainer-requests/request/{trainerId}": {
+      "post": {
+        "tags": [
+          "Pedidos de Trainer"
+        ],
+        "summary": "Solicitar trainer",
+        "parameters": [
+          {
+            "name": "trainerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Pedido criado"
+          }
+        }
+      }
+    },
+    "/trainer-requests/my-requests": {
+      "get": {
+        "tags": [
+          "Pedidos de Trainer"
+        ],
+        "summary": "Meus pedidos",
+        "responses": {
+          "200": {
+            "description": "Pedidos"
+          }
+        }
+      }
+    },
+    "/trainer-requests/my-trainer-requests": {
+      "get": {
+        "tags": [
+          "Pedidos de Trainer"
+        ],
+        "summary": "Pedidos recebidos",
+        "responses": {
+          "200": {
+            "description": "Pedidos"
+          }
+        }
+      }
+    },
+    "/trainer-requests/accept/{requestId}": {
+      "put": {
+        "tags": [
+          "Pedidos de Trainer"
+        ],
+        "summary": "Aceitar pedido",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aceite"
+          }
+        }
+      }
+    },
+    "/trainer-requests/reject/{requestId}": {
+      "put": {
+        "tags": [
+          "Pedidos de Trainer"
+        ],
+        "summary": "Rejeitar pedido",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rejeitado"
+          }
+        }
+      }
+    },
+    "/uploads": {
+      "post": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "Upload de ficheiros",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/uploads_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Enviados"
+          }
+        }
+      }
+    },
+    "/workouts/plans": {
+      "get": {
+        "tags": [
+          "Planos de Treino"
+        ],
+        "summary": "Listar planos",
+        "responses": {
+          "200": {
+            "description": "Planos"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Planos de Treino"
+        ],
+        "summary": "Criar plano",
+        "responses": {
+          "201": {
+            "description": "Criado"
+          }
+        }
+      }
+    },
+    "/workouts/plans/{id}": {
+      "get": {
+        "tags": [
+          "Planos de Treino"
+        ],
+        "summary": "Obter plano",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Plano"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Planos de Treino"
+        ],
+        "summary": "Atualizar plano",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Atualizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Planos de Treino"
+        ],
+        "summary": "Eliminar plano",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eliminado"
+          }
+        }
+      }
+    },
+    "/workouts/plans/{id}/toggle": {
+      "put": {
+        "tags": [
+          "Planos de Treino"
+        ],
+        "summary": "Ativar/Desativar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status alterado"
+          }
+        }
+      }
+    },
+    "/workouts/plans/{id}/alert-client-missed": {
+      "post": {
+        "tags": [
+          "Planos de Treino"
+        ],
+        "summary": "Alerta ao cliente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alerta enviado"
+          }
+        }
+      }
+    },
+    "/workouts/exercises": {
+      "get": {
+        "tags": [
+          "Exercícios"
+        ],
+        "summary": "Listar exercícios",
+        "responses": {
+          "200": {
+            "description": "Exercícios"
+          }
+        },
+        "security": []
+      },
+      "post": {
+        "tags": [
+          "Exercícios"
+        ],
+        "summary": "Criar exercício",
+        "responses": {
+          "201": {
+            "description": "Criado"
+          }
+        }
+      }
+    },
+    "/workouts/exercises/{id}": {
+      "get": {
+        "tags": [
+          "Exercícios"
+        ],
+        "summary": "Obter exercício",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exercício"
+          }
+        },
+        "security": []
+      },
+      "put": {
+        "tags": [
+          "Exercícios"
+        ],
+        "summary": "Atualizar exercício",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Atualizado"
+          }
+        }
+      }
+    },
+    "/workouts/exercises/my-exercises": {
+      "get": {
+        "tags": [
+          "Exercícios"
+        ],
+        "summary": "Meus exercícios",
+        "responses": {
+          "200": {
+            "description": "Exercícios"
+          }
+        }
+      }
+    },
+    "/workouts/client/{clientId}/missed-workouts": {
+      "get": {
+        "tags": [
+          "Logs de Treino"
+        ],
+        "summary": "Treinos perdidos",
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Treinos"
+          }
+        }
+      }
+    },
+    "/workouts/client/{clientId}/logs": {
+      "get": {
+        "tags": [
+          "Logs de Treino"
+        ],
+        "summary": "Logs do cliente",
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Logs"
+          }
+        }
+      }
+    },
+    "/workouts/client/{clientId}/logs/{workoutLogId}": {
+      "get": {
+        "tags": [
+          "Logs de Treino"
+        ],
+        "summary": "Detalhe do log",
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workoutLogId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalhes"
+          }
+        }
+      }
+    },
+    "/workouts/clients/{clientId}/dashboard": {
+      "get": {
+        "tags": [
+          "Dashboard"
+        ],
+        "summary": "Dashboard",
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dados"
+          }
+        },
+        "security": []
+      }
+    },
+    "/workouts/stats": {
+      "get": {
+        "tags": [
+          "Estatísticas"
+        ],
+        "summary": "Estatísticas",
+        "responses": {
+          "200": {
+            "description": "Dados"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "client",
+              "trainer",
+              "admin"
+            ]
+          },
+          "profilePicture": {
+            "type": "string"
+          }
+        }
+      },
+      "WorkoutPlan": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "trainer": {
+            "type": "string"
+          },
+          "client": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Exercise": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "string"
+          }
+        }
+      },
+      "register_client_body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        }
+      },
+      "register_trainer_body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        }
+      },
+      "register_admin_body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "auth_login_body": {
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "login_qr_body": {
+        "type": "object",
+        "properties": {
+          "qrCode": {
+            "type": "string"
+          }
+        }
+      },
+      "auth_changepassword_body": {
+        "type": "object",
+        "properties": {
+          "oldPassword": {
+            "type": "string"
+          },
+          "newPassword": {
+            "type": "string"
+          }
+        }
+      },
+      "auth_forgotpassword_body": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        }
+      },
+      "auth_resetpassword_body": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "users_profile_body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string"
+          }
+        }
+      },
+      "profile_trainer_body": {
+        "type": "object",
+        "properties": {
+          "specialization": {
+            "type": "string"
+          },
+          "experience": {
+            "type": "string"
+          }
+        }
+      },
+      "trainer_clients_body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "trainer_assignclient_body": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "trainerId": {
+            "type": "string"
+          }
+        }
+      },
+      "client_requesttrainerchange_body": {
+        "type": "object",
+        "properties": {
+          "newTrainerId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "trainerchange_clientId_body": {
+        "type": "object",
+        "properties": {
+          "newTrainerId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "admin_trainers_body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "messages_body": {
+        "type": "object",
+        "properties": {
+          "recipientId": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "alert_workoutmissed_body": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "planId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "uploads_body": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "binary"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
